@@ -5,6 +5,8 @@ import requests
 from concurrent.futures import ThreadPoolExecutor
 from TikTokLive import TikTokLiveClient
 from TikTokLive.events import ConnectEvent
+from TikTokLive.client.errors import UserOfflineError
+
 
 WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK")
 USERS = [
@@ -43,7 +45,12 @@ def monitor(username):
             print("Gagal mengirim Discord:", error)
 
     print(f"Memantau @{username}...")
-    client.run()
+
+    try:
+        client.run()
+    except UserOfflineError:
+        print(f"@{username} sedang offline. Menunggu jadwal pengecekan berikutnya.")
+
 
 def main():
     with ThreadPoolExecutor(max_workers=len(USERS)) as executor:
