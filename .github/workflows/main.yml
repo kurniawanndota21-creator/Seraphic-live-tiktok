@@ -1,8 +1,6 @@
 
 name: SERAPHIC TikTok LIVE Monitor
 
-name: SERAPHIC TikTok LIVE Monitor
-
 on:
   workflow_dispatch:
   schedule:
@@ -45,4 +43,3 @@ jobs:
           git add live_state.json
           git diff --cached --quiet || git commit -m "Update TikTok LIVE status"
           git push
-          
